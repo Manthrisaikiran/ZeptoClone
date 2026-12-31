@@ -1,0 +1,38 @@
+/* Wishlist Page Styles */
+
+.wishlist-page {
+  padding: 1.5rem 0 2.5rem;
+}
+
+.wishlist-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.wishlist-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.wishlist-header p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.wishlist-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+
+.wishlist-card-actions .btn-green,
+.wishlist-card-actions .btn-danger-outline {
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.82rem;
+}

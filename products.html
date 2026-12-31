@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Products | Zepto Clone — 10 Minutes Delivery</title>
+  <meta name="description" content="Browse, search, filter, and sort 194+ products across 24 categories with instant cart and wishlist updates.">
+  <meta property="og:title" content="All Products | Zepto Clone">
+  <meta property="og:description" content="Search and filter products across groceries, electronics, fashion, and home essentials.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/images/hero-background-1.webp">
+  <link rel="icon" href="./assets/icons/zepto-favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/products.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <div class="nav-brand-group">
+        <a href="./index.html" class="brand-logo" aria-label="Zepto Clone Home">
+          <span class="brand-badge">Z</span>
+          <span class="brand-text">zepto</span>
+        </a>
+        <button type="button" class="location-btn" id="location-trigger" title="Change delivery location">
+          <span class="location-eta">Delivery in <span>10 mins</span></span>
+          <span class="location-text">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span id="location-text">Select Address</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="nav-search-wrap">
+        <form class="nav-search-box" id="global-search-form" role="search">
+          <i class="fa-solid fa-magnifying-glass nav-search-icon" aria-hidden="true"></i>
+          <label for="global-search-input" class="sr-only">Search products</label>
+          <input
+            type="search"
+            id="global-search-input"
+            class="nav-search-input"
+            placeholder="Quick search products..."
+            autocomplete="off"
+          >
+          <button type="button" class="nav-search-clear" id="global-search-clear" aria-label="Clear search">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </form>
+        <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <div class="nav-links">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./products.html" class="nav-link active" aria-current="page">Products</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="./wishlist.html" class="nav-icon-btn" aria-label="Wishlist">
+          <i class="fa-solid fa-heart" aria-hidden="true"></i>
+          <span class="nav-badge empty" id="wishlist-count">0</span>
+        </a>
+        <a href="./cart.html" class="nav-icon-btn" aria-label="Shopping Cart">
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <span class="nav-badge empty" id="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content products-page">
+    <div class="container">
+      <div class="page-header-bar">
+        <div>
+          <h1>All Products</h1>
+          <p>Fresh groceries, gadgets, and daily essentials at demo INR prices (1 USD = ₹85)</p>
+        </div>
+        <a href="./index.html#category-items" class="btn-secondary">
+          <i class="fa-solid fa-grid-2" aria-hidden="true"></i> Browse Categories
+        </a>
+      </div>
+
+      <section class="toolbar-card" aria-label="Product search and filters">
+        <div class="toolbar-row">
+          <div class="search-field">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <label for="products-search-input" class="sr-only">Filter products by keyword</label>
+            <input type="text" id="products-search-input" placeholder="Search products by name or keyword...">
+            <button type="button" class="field-clear-btn" id="products-search-clear" aria-label="Clear filter search">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div>
+            <label for="category-filter" class="sr-only">Filter by category</label>
+            <select id="category-filter" class="filter-select">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sort-filter" class="sr-only">Sort products</label>
+            <select id="sort-filter" class="filter-select">
+              <option value="relevance">Sort: Relevance</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Highest Discount</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+
+          <label class="stock-toggle" for="in-stock-filter">
+            <input type="checkbox" id="in-stock-filter">
+            <span>In Stock Only</span>
+          </label>
+        </div>
+
+        <div class="results-meta">
+          <span id="results-count-text">Loading products...</span>
+          <span>Click any product card for full details</span>
+        </div>
+      </section>
+
+      <section aria-label="Products catalog">
+        <div class="products-grid" id="products-grid"></div>
+        <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+          <button type="button" class="btn-primary" id="load-more-btn">Load More Products</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>Zepto Clone</h2>
+          <p>Independent educational quick-commerce storefront using DummyJSON demo catalog data.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./products.html">All Products</a></li>
+            <li><a href="./wishlist.html">My Wishlist</a></li>
+            <li><a href="./cart.html">My Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul>
+            <li><a href="./category.html?cat=groceries">Groceries</a></li>
+            <li><a href="./category.html?cat=smartphones">Smartphones</a></li>
+            <li><a href="./category.html?cat=beauty">Beauty</a></li>
+            <li><a href="./category.html?cat=fragrances">Fragrances</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Zepto Clone · Educational Demo Project (Not affiliated with Zepto)</span>
+        <span>Built by Manthri Sai Kiran</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="./js/common.js"></script>
+  <script defer src="./js/api.js"></script>
+  <script defer src="./js/cart.js"></script>
+  <script defer src="./js/wishlist.js"></script>
+  <script defer src="./js/location.js"></script>
+  <script defer src="./js/products.js"></script>
+</body>
+</html>
