@@ -119,8 +119,12 @@
   function updateCategoryHeader(slug, products) {
     const els = getElements();
     const label = formatCategoryLabel(slug);
+    const titleLabel = label.replace(/\b\w/g, (c) => c.toUpperCase());
 
-    document.title = `${label.replace(/\b\w/g, (c) => c.toUpperCase())} | Zepto 10-Min Delivery`;
+    document.title = `${titleLabel} — Category | Zepto Clone by Manthri Sai Kiran`;
+
+    const crumbName = document.getElementById("breadcrumb-category-name");
+    if (crumbName) crumbName.textContent = titleLabel;
 
     if (els.bannerTitle) els.bannerTitle.textContent = label;
     if (els.bannerSubtitle) {

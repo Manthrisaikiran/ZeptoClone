@@ -1,8 +1,12 @@
-# Zepto Clone — Quick-Commerce Storefront
+# Zepto Clone — Responsive Quick-Commerce Frontend Project
 
-A responsive, static frontend quick-commerce e-commerce web application inspired by 10-minute delivery platforms, built using pure HTML5, CSS3, and Vanilla JavaScript (ES6+).
+A responsive quick-commerce e-commerce website project built by **Manthri Sai Kiran** using pure **HTML5, CSS3, and Vanilla JavaScript (ES6+)**, powered by the DummyJSON API and deployed on Vercel.
 
-> **Disclaimer:** This is an independent educational and portfolio project. It is **not** affiliated with, endorsed by, or connected to Zepto (Kiranakart Technologies Pvt. Ltd.) in any way. All product data is fetched from a public demo API, and all checkout/order flows are simulated.
+- **Live Website:** [Explore the Live Zepto Clone Storefront](https://zepto-clone-saikiran.vercel.app/)
+- **GitHub Repository:** [Manthrisaikiran/ZeptoClone](https://github.com/Manthrisaikiran/ZeptoClone)
+- **Developer:** Manthri Sai Kiran
+
+> **Educational Disclaimer:** This is an independent educational and portfolio frontend project. It is **not** affiliated with, endorsed by, or connected to Zepto (Kiranakart Technologies Pvt. Ltd.) in any way. All product data is fetched from the public DummyJSON mock API, and all checkout/order flows are simulated.
 
 ---
 
@@ -45,6 +49,12 @@ This storefront delivers a complete multi-page quick-commerce shopping experienc
   - Cash on Delivery (Demo) option — no real payment details collected or stored
   - Generates unique demo order ID and estimated delivery time, then clears **only** `cartItems` while preserving `wishlistItems` and `userLocation`
 
+- **SEO & Performance Ready**:
+  - Canonical URLs, page-specific `index`/`noindex` robots directives, Open Graph and Twitter Card metadata
+  - Valid [robots.txt](https://zepto-clone-saikiran.vercel.app/robots.txt) and [sitemap.xml](https://zepto-clone-saikiran.vercel.app/sitemap.xml)
+  - Schema.org JSON-LD (`WebSite`, `WebPage`, `Person`, `BreadcrumbList`)
+  - Optimized WebP hero banners, explicit image dimensions, non-blocking font loading, and deferred JavaScript
+
 ---
 
 ## Technologies Used
@@ -59,13 +69,15 @@ This storefront delivers a complete multi-page quick-commerce shopping experienc
 ## Project Structure
 
 ```text
-Zepto-Clone-main/
+ZeptoClone/
 ├── index.html
 ├── products.html
 ├── category.html
 ├── cart.html
 ├── wishlist.html
 ├── checkout.html
+├── robots.txt
+├── sitemap.xml
 ├── css/
 │   ├── common.css
 │   ├── style.css
@@ -102,8 +114,8 @@ No `npm install`, bundler, or backend server is required.
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/<your-username>/<your-repo-name>.git
-   cd <your-repo-name>
+   git clone https://github.com/Manthrisaikiran/ZeptoClone.git
+   cd ZeptoClone
    ```
 
 2. **Serve via any static HTTP server:**

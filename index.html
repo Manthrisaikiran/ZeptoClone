@@ -3,18 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zepto Clone — Groceries &amp; Essentials in 10 Minutes</title>
-  <meta name="description" content="Shop fresh groceries, electronics, beauty, and daily essentials with 10-minute demo quick-commerce delivery. Independent educational project.">
-  <meta property="og:title" content="Zepto Clone — 10 Minutes Delivery">
-  <meta property="og:description" content="Quick-commerce storefront demo with live product catalog, search, wishlist, cart, and demo checkout.">
+  <title>Zepto Clone by Manthri Sai Kiran | E-Commerce Project</title>
+  <meta name="description" content="Explore a responsive Zepto Clone by Manthri Sai Kiran, built with HTML, CSS and JavaScript featuring product search, wishlist, shopping cart and demo checkout.">
+  <meta name="author" content="Manthri Sai Kiran">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://zepto-clone-saikiran.vercel.app/">
+
+  <meta property="og:title" content="Zepto Clone by Manthri Sai Kiran | E-Commerce Project">
+  <meta property="og:description" content="Explore a responsive Zepto Clone by Manthri Sai Kiran, built with HTML, CSS and JavaScript featuring product search, wishlist, shopping cart and demo checkout.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="./assets/images/hero-background-1.webp">
+  <meta property="og:url" content="https://zepto-clone-saikiran.vercel.app/">
+  <meta property="og:site_name" content="Zepto Clone Frontend Project">
+  <meta property="og:image" content="https://zepto-clone-saikiran.vercel.app/assets/images/hero-background-1.webp">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zepto Clone by Manthri Sai Kiran | E-Commerce Project">
+  <meta name="twitter:description" content="Responsive quick-commerce frontend project built with HTML5, CSS3, Vanilla JavaScript, and DummyJSON API.">
+  <meta name="twitter:image" content="https://zepto-clone-saikiran.vercel.app/assets/images/hero-background-1.webp">
+
   <link rel="icon" href="./assets/icons/zepto-favicon.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://dummyjson.com" crossorigin>
+  <link rel="preload" as="image" href="./assets/images/hero-background-1.webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=optional" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer">
+    crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=optional">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  </noscript>
   <link rel="stylesheet" href="./css/common.css">
   <link rel="stylesheet" href="./css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://zepto-clone-saikiran.vercel.app/#website",
+        "name": "Zepto Clone Frontend Project",
+        "url": "https://zepto-clone-saikiran.vercel.app/",
+        "description": "Independent educational quick-commerce frontend demonstration built with HTML5, CSS3, and Vanilla JavaScript.",
+        "author": {
+          "@id": "https://zepto-clone-saikiran.vercel.app/#author"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://zepto-clone-saikiran.vercel.app/products.html?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://zepto-clone-saikiran.vercel.app/#webpage",
+        "url": "https://zepto-clone-saikiran.vercel.app/",
+        "name": "Zepto Clone by Manthri Sai Kiran | E-Commerce Project",
+        "isPartOf": {
+          "@id": "https://zepto-clone-saikiran.vercel.app/#website"
+        },
+        "about": {
+          "@id": "https://zepto-clone-saikiran.vercel.app/#author"
+        },
+        "description": "Responsive Zepto Clone quick-commerce frontend project featuring product search, category filtering, wishlist, shopping cart, and simulated demo checkout."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://zepto-clone-saikiran.vercel.app/#author",
+        "name": "Manthri Sai Kiran",
+        "url": "https://github.com/Manthrisaikiran/ZeptoClone"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <nav class="site-nav" aria-label="Primary navigation">
@@ -75,10 +140,10 @@
         <div class="hero-carousel" id="hero-carousel" aria-roledescription="carousel" aria-label="Featured promotions">
           <div class="hero-track" id="hero-track">
             <a href="./category.html?cat=groceries" class="hero-slide" aria-label="Shop Groceries in 10 minutes">
-              <img src="./assets/images/hero-background-1.webp" width="1440" height="630" fetchpriority="high" alt="Zepto 10-minute delivery for groceries and daily essentials">
+              <img src="./assets/images/hero-background-1.webp" width="1280" height="560" fetchpriority="high" alt="Zepto 10-minute delivery for groceries and daily essentials">
             </a>
             <a href="./products.html" class="hero-slide" aria-label="Browse all deals">
-              <img src="./assets/images/hero-background-2.webp" width="1440" height="630" alt="Everything from groceries to gadgets delivered in 10 minutes" loading="lazy">
+              <img src="./assets/images/hero-background-2.webp" width="1280" height="560" alt="Everything from groceries to gadgets delivered in 10 minutes" loading="lazy">
             </a>
           </div>
           <button type="button" class="hero-nav-btn hero-prev" id="hero-prev" aria-label="Previous banner">
@@ -180,6 +245,46 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="about-project" aria-labelledby="about-heading">
+      <div class="container">
+        <article class="about-project-card">
+          <div>
+            <h2 id="about-heading">About This Zepto Clone Frontend Project</h2>
+            <p>
+              This responsive e-commerce website project is a quick-commerce storefront demonstration created by
+              <strong>Manthri Sai Kiran</strong> using pure HTML5, CSS3, and Vanilla JavaScript (ES6+) without external
+              frameworks or build tools.
+            </p>
+            <p>
+              Key capabilities include live debounced product search, dynamic category browsing, a multi-image product
+              details modal, stock-aware shopping cart billing, persistent wishlist management, user-triggered delivery
+              location selection, and a validated Cash-on-Delivery demo checkout flow.
+            </p>
+            <p>
+              <strong>Educational Disclaimer:</strong> This quick-commerce frontend project is built strictly for
+              educational and portfolio demonstration using public mock data from the DummyJSON API. It is not
+              affiliated with Zepto, and no real products are sold or delivered.
+            </p>
+          </div>
+          <aside class="about-meta-box" aria-label="Project details">
+            <h3>Project Stack &amp; Links</h3>
+            <ul class="about-meta-list">
+              <li><strong>Developer:</strong> Manthri Sai Kiran</li>
+              <li><strong>Stack:</strong> HTML5, CSS3, Vanilla JavaScript</li>
+              <li><strong>Data Source:</strong> DummyJSON REST API</li>
+              <li><strong>Hosting:</strong> Vercel Static Deployment</li>
+              <li>
+                <strong>Source Code:</strong>
+                <a href="https://github.com/Manthrisaikiran/ZeptoClone" target="_blank" rel="noopener noreferrer">
+                  GitHub Repository
+                </a>
+              </li>
+            </ul>
+          </aside>
+        </article>
       </div>
     </section>
   </main>

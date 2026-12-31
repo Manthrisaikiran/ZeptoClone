@@ -82,7 +82,7 @@
         () => `
         <div class="category-card" aria-hidden="true">
           <div class="skeleton category-img-wrap"></div>
-          <div class="skeleton skeleton-line short" style="height:12px;"></div>
+          <div class="skeleton skeleton-line short" style="height:1.9rem;"></div>
         </div>
       `
       )

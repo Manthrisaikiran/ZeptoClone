@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zepto-clone-saikiran.vercel.app/sitemap.xml

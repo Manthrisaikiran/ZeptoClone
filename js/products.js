@@ -101,6 +101,12 @@
     }
   }
 
+  function syncSearchRobotsMeta() {
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (!robotsMeta) return;
+    robotsMeta.setAttribute("content", state.query ? "noindex, follow" : "index, follow");
+  }
+
   function resetFilters() {
     const els = getElements();
     state.query = "";
@@ -118,6 +124,7 @@
     const url = new URL(window.location.href);
     url.searchParams.delete("q");
     window.history.replaceState({}, "", url);
+    syncSearchRobotsMeta();
 
     loadProducts(true);
   }
@@ -240,8 +247,11 @@
         url.searchParams.delete("q");
       }
       window.history.replaceState({}, "", url);
+      syncSearchRobotsMeta();
       loadProducts(true);
     }, 320);
+
+    syncSearchRobotsMeta();
 
     if (els.searchInput) {
       els.searchInput.addEventListener("input", () => {
@@ -265,6 +275,7 @@
         const url = new URL(window.location.href);
         url.searchParams.delete("q");
         window.history.replaceState({}, "", url);
+        syncSearchRobotsMeta();
         loadProducts(true);
         els.searchInput.focus();
       });

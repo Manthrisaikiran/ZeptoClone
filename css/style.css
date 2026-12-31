@@ -164,6 +164,12 @@
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 0.9rem;
+  min-height: 440px;
+}
+
+#popular-products-grid,
+#discounted-products-grid {
+  min-height: 750px;
 }
 
 .category-card {
@@ -220,6 +226,72 @@
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.25;
+  min-height: 1.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* About This Project Section */
+.about-project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-xs);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.about-project-card h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+  color: var(--text-primary);
+}
+
+.about-project-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 0.65rem;
+}
+
+.about-project-card p:last-child {
+  margin-bottom: 0;
+}
+
+.about-meta-box {
+  background: var(--purple-50);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.about-meta-box h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--purple-900);
+}
+
+.about-meta-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.about-meta-list a {
+  color: var(--purple-700);
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 /* Highlights */
@@ -279,16 +351,32 @@
 @media (max-width: 1100px) {
   .categories-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+    min-height: 580px;
+  }
+
+  #popular-products-grid,
+  #discounted-products-grid {
+    min-height: 1120px;
   }
 }
 
 @media (max-width: 880px) {
+  .about-project-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .hero-carousel {
     aspect-ratio: 16 / 7.5;
   }
 
   .categories-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-height: 860px;
+  }
+
+  #popular-products-grid,
+  #discounted-products-grid {
+    min-height: 1480px;
   }
 
   .highlights-grid {
@@ -320,6 +408,7 @@
   .categories-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.65rem;
+    min-height: 1030px;
   }
 
   .category-img-wrap {
