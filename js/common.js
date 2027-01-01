@@ -425,6 +425,10 @@
       const product = getCachedProduct(id);
 
       if (action === "open-details") {
+        if (product && Zepto.analytics) {
+          const listId = container.id || "product_grid";
+          Zepto.analytics.trackSelectItem(product, listId, listId.replace(/-/g, " "));
+        }
         openProductModal(product || id);
         return;
       }
@@ -514,6 +518,7 @@
     const backdrop = document.getElementById("product-modal");
     if (backdrop) backdrop.classList.remove("open");
     activeModalProduct = null;
+    if (Zepto.analytics) Zepto.analytics.resetViewItemLock();
   }
 
   async function openProductModal(productOrId) {
@@ -537,6 +542,10 @@
     const inCartQty = Zepto.cart ? Zepto.cart.getItemQuantity(product.id) : 0;
     const maxAllowedToAdd = Math.max(0, product.stock - inCartQty);
     activeModalQty = maxAllowedToAdd > 0 ? 1 : 0;
+
+    if (Zepto.analytics) {
+      Zepto.analytics.trackViewItem(product);
+    }
 
     renderProductModalContent();
     backdrop.querySelector("#pm-close-btn").focus();

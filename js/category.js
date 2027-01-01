@@ -98,6 +98,13 @@
     }
 
     els.grid.innerHTML = filtered.map(Zepto.ui.renderProductCard).join("");
+    if (Zepto.analytics) {
+      Zepto.analytics.trackViewItemList(
+        `category_${state.category}`,
+        formatCategoryLabel(state.category),
+        filtered
+      );
+    }
   }
 
   function resetFilters() {
@@ -232,6 +239,9 @@
         if (!pill) return;
         const nextSlug = pill.dataset.slug;
         if (nextSlug && nextSlug !== state.category) {
+          if (Zepto.analytics) {
+            Zepto.analytics.trackCategorySelected(nextSlug, pill.textContent.trim(), "category_switcher");
+          }
           loadCategory(nextSlug, true);
         }
       });
@@ -260,6 +270,9 @@
       radio.addEventListener("change", () => {
         if (radio.checked) {
           state.sort = radio.value;
+          if (Zepto.analytics) {
+            Zepto.analytics.trackSortApplied(state.sort, "category");
+          }
           applyFilters();
         }
       });
@@ -271,11 +284,19 @@
         if (els.maxPriceVal) els.maxPriceVal.textContent = formatINR(state.maxPrice);
         applyFilters();
       });
+      els.maxPriceInput.addEventListener("change", () => {
+        if (Zepto.analytics) {
+          Zepto.analytics.trackFilterApplied("max_price_inr", String(state.maxPrice), "category");
+        }
+      });
     }
 
     if (els.inStockCheckbox) {
       els.inStockCheckbox.addEventListener("change", () => {
         state.inStockOnly = els.inStockCheckbox.checked;
+        if (Zepto.analytics) {
+          Zepto.analytics.trackFilterApplied("in_stock_only", String(state.inStockOnly), "category");
+        }
         applyFilters();
       });
     }

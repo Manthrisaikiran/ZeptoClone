@@ -33,6 +33,7 @@
       id,
       title: String(raw.title || "Product"),
       brand: String(raw.brand || "Zepto Select"),
+      category: String(raw.category || "general"),
       price,
       mrp,
       stock,
@@ -95,23 +96,31 @@
       const addedActual = nextQty - existing.qty;
       existing.qty = nextQty;
       saveItems(items);
+      if (addedActual > 0 && Zepto.analytics) {
+        Zepto.analytics.trackAddToCart(existing, addedActual);
+      }
       return { ok: addedActual > 0, qty: existing.qty };
     }
 
     const initialQty = Math.min(stock, addCount);
     const price = Math.max(1, Math.round(Number(product.price || 0)));
     const mrp = Math.max(price, Math.round(Number(product.mrp || price)));
-    items.push({
+    const newItem = {
       id: Number(product.id),
       title: String(product.title || "Product"),
       brand: String(product.brand || "Zepto Select"),
+      category: String(product.category || "general"),
       price,
       mrp,
       stock,
       qty: initialQty,
       thumbnail: sanitizeImageUrl(product.thumbnail || product.img),
-    });
+    };
+    items.push(newItem);
     saveItems(items);
+    if (Zepto.analytics) {
+      Zepto.analytics.trackAddToCart(newItem, initialQty);
+    }
     return { ok: true, qty: initialQty };
   }
 
@@ -125,6 +134,9 @@
     }
     item.qty++;
     saveItems(items);
+    if (Zepto.analytics) {
+      Zepto.analytics.trackAddToCart(item, 1);
+    }
     return { ok: true, qty: item.qty };
   }
 
@@ -133,26 +145,39 @@
     let items = getItems();
     const item = items.find((entry) => entry.id === id);
     if (!item) return;
+    const removedItem = { ...item };
     item.qty--;
     if (item.qty <= 0) {
       items = items.filter((entry) => entry.id !== id);
     }
     saveItems(items);
+    if (Zepto.analytics) {
+      Zepto.analytics.trackRemoveFromCart(removedItem, 1);
+    }
   }
 
   function removeItem(productId) {
     const id = Number(productId);
-    const items = getItems().filter((entry) => entry.id !== id);
+    const existing = getItems();
+    const removedItem = existing.find((entry) => entry.id === id);
+    const items = existing.filter((entry) => entry.id !== id);
     saveItems(items);
+    if (removedItem && Zepto.analytics) {
+      Zepto.analytics.trackRemoveFromCart(removedItem, removedItem.qty);
+    }
   }
 
-  function clearCart() {
+  function clearCart(options = {}) {
+    const existing = !options.silent ? getItems() : [];
     try {
       localStorage.removeItem(STORAGE_KEYS.CART);
     } catch {
       saveItems([]);
     }
     updateCartBadge();
+    if (!options.silent && existing.length && Zepto.analytics) {
+      existing.forEach((item) => Zepto.analytics.trackRemoveFromCart(item, item.qty));
+    }
   }
 
   function calculateBill(items = getItems()) {
@@ -233,6 +258,9 @@
     }
 
     const bill = calculateBill(items);
+    if (Zepto.analytics) {
+      Zepto.analytics.trackViewCart(items, bill.sellingTotal);
+    }
     const itemsHtml = items
       .map((item) => {
         const lineTotal = item.price * item.qty;

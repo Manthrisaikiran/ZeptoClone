@@ -1386,6 +1386,74 @@ a {
   color: var(--text-muted);
 }
 
+.footer-pref-btn {
+  background: transparent;
+  border: none;
+  color: var(--purple-700);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  padding: 0.25rem 0;
+}
+
+/* ==========================================
+   ANALYTICS CONSENT BANNER (Fixed -> 0 CLS)
+========================================== */
+.consent-banner {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  max-width: 520px;
+  margin-left: auto;
+  background: var(--surface);
+  border: 1.5px solid var(--purple-700);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 1rem 1.15rem;
+  z-index: 450;
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.consent-banner.open {
+  display: flex;
+}
+
+.consent-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.consent-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.consent-status {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--purple-700);
+  margin-top: 0.3rem;
+}
+
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+.consent-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.82rem;
+  min-height: 38px;
+}
+
 /* ==========================================
    RESPONSIVE BREAKPOINTS
 ========================================== */

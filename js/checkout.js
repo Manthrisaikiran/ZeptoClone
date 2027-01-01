@@ -22,6 +22,9 @@
     }
 
     const bill = Zepto.cart.calculateBill(items);
+    if (Zepto.analytics) {
+      Zepto.analytics.trackBeginCheckout(items, bill.sellingTotal);
+    }
     const savedLoc = Zepto.location ? Zepto.location.getSavedLocation() : null;
     const prefillPin = savedLoc && /^[1-9]\d{5}$/.test(savedLoc.pincode) ? savedLoc.pincode : "";
     const addressHint = savedLoc ? `Near ${savedLoc.label}` : "";
@@ -204,7 +207,13 @@
       const etaMinutes = Math.floor(6 + Math.random() * 5);
 
       // Clear ONLY cartItems; preserve wishlistItems and userLocation
-      Zepto.cart.clearCart();
+      Zepto.cart.clearCart({ silent: true });
+      if (Zepto.analytics) {
+        Zepto.analytics.trackDemoOrderCompleted({
+          itemCount: bill.itemCount,
+          value: bill.grandTotal,
+        });
+      }
       showToast("Demo order placed successfully!", "success");
 
       renderOrderSuccess({

@@ -109,6 +109,14 @@
         `
         )
         .join("");
+
+      container.addEventListener("click", (e) => {
+        const card = e.target.closest(".category-card[href]");
+        if (!card || !Zepto.analytics) return;
+        const slug = new URL(card.href, window.location.origin).searchParams.get("cat");
+        const name = card.querySelector(".category-name")?.textContent?.trim();
+        if (slug) Zepto.analytics.trackCategorySelected(slug, name, "home_grid");
+      });
     } catch {
       Zepto.ui.renderStateCard(container, {
         icon: "fa-triangle-exclamation",
@@ -143,6 +151,9 @@
           .sort((a, b) => b.rating - a.rating)
           .slice(0, 8);
         popularGrid.innerHTML = popular.map(Zepto.ui.renderProductCard).join("");
+        if (Zepto.analytics) {
+          Zepto.analytics.trackViewItemList("popular_products", "Popular Products", popular);
+        }
       }
 
       if (dealsGrid) {
@@ -151,6 +162,9 @@
           .sort((a, b) => b.discountPercentage - a.discountPercentage)
           .slice(0, 8);
         dealsGrid.innerHTML = deals.map(Zepto.ui.renderProductCard).join("");
+        if (Zepto.analytics) {
+          Zepto.analytics.trackViewItemList("discounted_deals", "Top Discounted Deals", deals);
+        }
       }
     } catch {
       const errorConfig = {

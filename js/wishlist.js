@@ -77,22 +77,38 @@
     }
 
     saveItems(items);
+    if (Zepto.analytics) {
+      if (added) {
+        Zepto.analytics.trackAddToWishlist(product);
+      } else {
+        Zepto.analytics.trackRemoveFromWishlist(product);
+      }
+    }
     return added;
   }
 
   function remove(productId) {
     const id = Number(productId);
-    const items = getItems().filter((item) => item.id !== id);
+    const existing = getItems();
+    const removed = existing.find((item) => item.id === id);
+    const items = existing.filter((item) => item.id !== id);
     saveItems(items);
+    if (removed && Zepto.analytics) {
+      Zepto.analytics.trackRemoveFromWishlist(removed);
+    }
   }
 
   function clearAll() {
+    const existing = getItems();
     try {
       localStorage.removeItem(STORAGE_KEYS.WISHLIST);
     } catch {
       saveItems([]);
     }
     updateWishlistBadge();
+    if (existing.length && Zepto.analytics) {
+      existing.forEach((item) => Zepto.analytics.trackRemoveFromWishlist(item));
+    }
   }
 
   function updateWishlistBadge() {

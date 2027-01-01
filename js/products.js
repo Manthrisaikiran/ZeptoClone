@@ -87,6 +87,11 @@
     }
 
     els.grid.innerHTML = toDisplay.map(Zepto.ui.renderProductCard).join("");
+    if (Zepto.analytics) {
+      const listId = state.category !== "all" ? `products_${state.category}` : "all_products";
+      const listName = state.category !== "all" ? `Products: ${state.category}` : "All Products";
+      Zepto.analytics.trackViewItemList(listId, listName, toDisplay);
+    }
 
     if (els.loadMoreWrap && els.loadMoreBtn) {
       const hasMoreRemote = isDefaultBrowse && state.loadedItems.length < state.totalRemote;
@@ -284,6 +289,13 @@
     if (els.categorySelect) {
       els.categorySelect.addEventListener("change", () => {
         state.category = els.categorySelect.value;
+        if (Zepto.analytics) {
+          Zepto.analytics.trackFilterApplied("category", state.category, "products");
+          if (state.category !== "all") {
+            const label = els.categorySelect.options[els.categorySelect.selectedIndex]?.textContent;
+            Zepto.analytics.trackCategorySelected(state.category, label, "products_filter");
+          }
+        }
         loadProducts(true);
       });
     }
@@ -292,6 +304,9 @@
       els.sortSelect.addEventListener("change", () => {
         const previousSort = state.sort;
         state.sort = els.sortSelect.value;
+        if (Zepto.analytics) {
+          Zepto.analytics.trackSortApplied(state.sort, "products");
+        }
         if (!state.query && state.category === "all" && previousSort === "relevance" && state.sort !== "relevance") {
           loadProducts(true);
         } else {
@@ -303,6 +318,9 @@
     if (els.inStockCheckbox) {
       els.inStockCheckbox.addEventListener("change", () => {
         state.inStockOnly = els.inStockCheckbox.checked;
+        if (Zepto.analytics) {
+          Zepto.analytics.trackFilterApplied("in_stock_only", String(state.inStockOnly), "products");
+        }
         if (!state.query && state.category === "all" && state.inStockOnly && state.loadedItems.length < state.totalRemote) {
           loadProducts(true);
         } else {
