@@ -103,8 +103,9 @@
           <button type="button" class="nav-search-clear" id="global-search-clear" aria-label="Clear search">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
           </button>
+          <button type="submit" class="sr-only">Search</button>
         </form>
-        <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
+        <section class="search-suggestions" id="search-suggestions" aria-live="polite" aria-label="Search suggestions"></section>
       </div>
 
       <div class="nav-links">
@@ -149,7 +150,7 @@
         </a>
       </header>
 
-      <div class="category-switcher" id="category-switcher" aria-label="Switch category"></div>
+      <nav class="category-switcher" id="category-switcher" aria-label="Switch category"></nav>
 
       <div class="category-layout">
         <aside class="filter-sidebar" aria-label="Category filters">
@@ -161,26 +162,26 @@
           <div class="filter-group">
             <h3>Sort By</h3>
             <div class="radio-list">
-              <label class="radio-item" for="relevance">
+              <div class="radio-item">
                 <input type="radio" name="sort" id="relevance" value="relevance" checked>
-                <span>Relevance</span>
-              </label>
-              <label class="radio-item" for="priceAsc">
+                <label for="relevance">Relevance</label>
+              </div>
+              <div class="radio-item">
                 <input type="radio" name="sort" id="priceAsc" value="priceAsc">
-                <span>Price: Low to High</span>
-              </label>
-              <label class="radio-item" for="priceDesc">
+                <label for="priceAsc">Price: Low to High</label>
+              </div>
+              <div class="radio-item">
                 <input type="radio" name="sort" id="priceDesc" value="priceDesc">
-                <span>Price: High to Low</span>
-              </label>
-              <label class="radio-item" for="discount">
+                <label for="priceDesc">Price: High to Low</label>
+              </div>
+              <div class="radio-item">
                 <input type="radio" name="sort" id="discount" value="discount">
-                <span>Highest Discount</span>
-              </label>
-              <label class="radio-item" for="rating">
+                <label for="discount">Highest Discount</label>
+              </div>
+              <div class="radio-item">
                 <input type="radio" name="sort" id="rating" value="rating">
-                <span>Top Rated</span>
-              </label>
+                <label for="rating">Top Rated</label>
+              </div>
             </div>
           </div>
 
@@ -194,10 +195,10 @@
           </div>
 
           <div class="filter-group">
-            <label class="checkbox-item" for="inStock">
+            <div class="checkbox-item">
               <input type="checkbox" id="inStock">
-              <span>In Stock Only</span>
-            </label>
+              <label for="inStock">In Stock Only</label>
+            </div>
           </div>
         </aside>
 

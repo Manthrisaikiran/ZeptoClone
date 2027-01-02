@@ -1,0 +1,203 @@
+name: Static Site & Browser CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate HTML, CSS, JS, Links, SEO & Browser Smoke Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate JavaScript syntax
+        run: |
+          for file in js/*.js; do
+            echo "Checking $file"
+            node --check "$file"
+          done
+
+      - name: Install ephemeral CI validation tools outside repository
+        run: |
+          mkdir -p /tmp/ci-tools
+          npm init -y --prefix /tmp/ci-tools >/dev/null
+          npm install --prefix /tmp/ci-tools --no-audit --no-fund css-tree html-validate playwright
+          /tmp/ci-tools/node_modules/.bin/playwright install chromium
+
+      - name: Validate CSS syntax
+        run: |
+          NODE_PATH=/tmp/ci-tools/node_modules node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const csstree = require("css-tree");
+            for (const file of fs.readdirSync("css").filter(f => f.endsWith(".css"))) {
+              const full = path.join("css", file);
+              const content = fs.readFileSync(full, "utf8");
+              const errors = [];
+              csstree.parse(content, {
+                onParseError(err) {
+                  errors.push(`${file}:${err.line}:${err.column} ${err.message}`);
+                }
+              });
+              if (errors.length) {
+                console.error(errors.join("\n"));
+                process.exit(1);
+              }
+              console.log("[PASS] CSS syntax:", full);
+            }
+          '
+
+      - name: Validate HTML structure, internal links, missing assets, and SEO files
+        run: |
+          NODE_PATH=/tmp/ci-tools/node_modules node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const { HtmlValidate } = require("html-validate");
+
+            const root = process.cwd();
+            const htmlvalidate = new HtmlValidate({
+              extends: ["html-validate:recommended"],
+              rules: {
+                "no-inline-style": "off",
+                "require-sri": "off",
+                "doctype-style": "off",
+                "attribute-boolean-style": "off"
+              }
+            });
+
+            const appPages = ["index.html", "products.html", "category.html", "cart.html", "wishlist.html", "checkout.html", "404.html"];
+            const errors = [];
+
+            function checkPath(ref, srcFile) {
+              const clean = ref.split("?")[0].split("#")[0];
+              if (!clean || clean.startsWith("http") || clean.startsWith("data:") || clean.startsWith("mailto:")) return;
+              const rel = clean.replace(/^\.?\//, "");
+              const parts = rel.split("/").filter(Boolean);
+              let cur = root;
+              for (const part of parts) {
+                if (!fs.existsSync(cur) || !fs.readdirSync(cur).includes(part)) {
+                  errors.push(`${srcFile}: broken or case-mismatched path -> ${ref}`);
+                  return;
+                }
+                cur = path.join(cur, part);
+              }
+            }
+
+            (async () => {
+              for (const file of appPages) {
+                const html = fs.readFileSync(file, "utf8");
+                const report = await htmlvalidate.validateString(html);
+                if (!report.valid) {
+                  for (const msg of report.results[0].messages) {
+                    if (msg.severity === 2) {
+                      errors.push(`${file}:${msg.line}:${msg.column} ${msg.message}`);
+                    }
+                  }
+                }
+                if (!html.includes("<meta name=\"description\"")) errors.push(`${file}: missing meta description`);
+                if ((html.match(/<h1\b/g) || []).length !== 1) errors.push(`${file}: expected exactly one <h1>`);
+
+                for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+                  checkPath(m[1], file);
+                }
+              }
+
+              for (const dir of ["css", "js"]) {
+                for (const f of fs.readdirSync(dir)) {
+                  const content = fs.readFileSync(path.join(dir, f), "utf8");
+                  for (const m of content.matchAll(/(?:\.\/|\/)[a-zA-Z0-9_\/.-]+\.(?:html|png|webp|css|js)/g)) {
+                    if (!m[0].includes("dummyjson.com") && !m[0].includes("clarity.ms") && !m[0].includes("googletagmanager.com")) {
+                      checkPath(m[0], `${dir}/${f}`);
+                    }
+                  }
+                }
+              }
+
+              for (const required of ["robots.txt", "sitemap.xml", "google0d7ed6d6eed774c5.html"]) {
+                if (!fs.existsSync(required)) errors.push(`Missing required root file: ${required}`);
+              }
+
+              if (errors.length) {
+                console.error(errors.join("\n"));
+                process.exit(1);
+              }
+              console.log("[PASS] HTML structure, internal links, assets, and SEO files verified");
+            })();
+          '
+
+      - name: Run Playwright browser smoke & privacy verification
+        run: |
+          python3 -m http.server 5505 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          sleep 1
+
+          NODE_PATH=/tmp/ci-tools/node_modules node -e '
+            const assert = require("assert");
+            const { chromium } = require("playwright");
+
+            (async () => {
+              const browser = await chromium.launch({ headless: true });
+              const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+              await ctx.addInitScript(() => { window.__ZEPTO_ENABLE_MOCK_ANALYTICS__ = true; });
+              const page = await ctx.newPage();
+
+              const consoleErrors = [];
+              const clarityReqs = [];
+              const gtagReqs = [];
+              page.on("console", m => { if (m.type() === "error") consoleErrors.push(m.text()); });
+              page.on("pageerror", e => consoleErrors.push(e.message));
+              await page.route("https://www.googletagmanager.com/**", r => { gtagReqs.push(r.request().url()); r.fulfill({ status: 200, contentType: "application/javascript", body: "" }); });
+              await page.route("https://www.google-analytics.com/**", r => r.fulfill({ status: 204, body: "" }));
+              await page.route("https://www.clarity.ms/**", r => { clarityReqs.push(r.request().url()); r.fulfill({ status: 200, contentType: "application/javascript", body: "" }); });
+              await page.route("https://dummyjson.com/products/categories", r => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify([{ slug: "groceries", name: "Groceries" }]) }));
+              await page.route("https://dummyjson.com/products**", r => r.fulfill({
+                status: 200,
+                contentType: "application/json",
+                body: JSON.stringify({
+                  total: 1,
+                  products: [{ id: 1, title: "Demo Apple", description: "Fresh apple", category: "groceries", price: 2, discountPercentage: 10, rating: 4.8, stock: 10, brand: "Fresh", thumbnail: "/assets/icons/zepto-favicon.webp", images: ["/assets/icons/zepto-favicon.webp"] }]
+                })
+              }));
+
+              for (const route of ["/index.html", "/products.html", "/category.html?cat=groceries", "/cart.html", "/wishlist.html", "/checkout.html", "/404.html"]) {
+                await page.goto(`http://127.0.0.1:5505${route}`, { waitUntil: "networkidle" });
+                const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+                assert.strictEqual(overflow, false, `Overflow on ${route}`);
+              }
+
+              assert.strictEqual(gtagReqs.length, 0, "No GA4 before consent");
+              assert.strictEqual(clarityReqs.length, 0, "No Clarity before consent");
+
+              await page.goto("http://127.0.0.1:5505/index.html", { waitUntil: "networkidle" });
+              await page.click("#consent-accept-btn");
+              await page.waitForTimeout(200);
+              assert.strictEqual(gtagReqs.length, 1);
+              assert.strictEqual(clarityReqs.length, 1);
+
+              // Checkout must never load Clarity
+              const beforeCheckout = clarityReqs.length;
+              await page.goto("http://127.0.0.1:5505/checkout.html", { waitUntil: "networkidle" });
+              assert.strictEqual(clarityReqs.length, beforeCheckout, "Clarity loaded on checkout!");
+
+              // Mobile viewport overflow check
+              await page.setViewportSize({ width: 375, height: 812 });
+              await page.goto("http://127.0.0.1:5505/index.html", { waitUntil: "networkidle" });
+              const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+              assert.strictEqual(mobileOverflow, false, "Mobile overflow on index.html");
+
+              assert.strictEqual(consoleErrors.length, 0, `Console errors: ${consoleErrors.join("; ")}`);
+              await browser.close();
+              console.log("[PASS] Playwright CI browser smoke & privacy suite passed");
+            })();
+          '

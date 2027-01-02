@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found (404) | Zepto Clone by Manthri Sai Kiran</title>
+  <meta name="description" content="The requested page could not be found. Return to the Zepto Clone home page or browse all products.">
+  <meta name="author" content="Manthri Sai Kiran">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://zepto-clone-saikiran.vercel.app/404.html">
+
+  <meta property="og:title" content="Page Not Found (404) | Zepto Clone by Manthri Sai Kiran">
+  <meta property="og:description" content="The requested page could not be found. Return to the Zepto Clone home page or browse all products.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zepto-clone-saikiran.vercel.app/404.html">
+  <meta property="og:image" content="https://zepto-clone-saikiran.vercel.app/assets/images/hero-background-1.webp">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Page Not Found (404) | Zepto Clone">
+  <meta name="twitter:description" content="Return to the Zepto Clone storefront or browse all products.">
+  <meta name="twitter:image" content="https://zepto-clone-saikiran.vercel.app/assets/images/hero-background-1.webp">
+
+  <link rel="icon" href="/assets/icons/zepto-favicon.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=optional" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=optional">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  </noscript>
+  <link rel="stylesheet" href="/css/common.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <div class="nav-brand-group">
+        <a href="/index.html" class="brand-logo" aria-label="Zepto Clone Home">
+          <span class="brand-badge">Z</span>
+          <span class="brand-text">zepto</span>
+        </a>
+        <button type="button" class="location-btn" id="location-trigger" title="Change delivery location" data-clarity-mask="true">
+          <span class="location-eta">Delivery in <span>10 mins</span></span>
+          <span class="location-text">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span id="location-text">Select Address</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="nav-search-wrap" data-clarity-mask="true">
+        <form class="nav-search-box" id="global-search-form" role="search">
+          <i class="fa-solid fa-magnifying-glass nav-search-icon" aria-hidden="true"></i>
+          <label for="global-search-input" class="sr-only">Search products</label>
+          <input
+            type="search"
+            id="global-search-input"
+            class="nav-search-input"
+            placeholder="Search products..."
+            autocomplete="off"
+          >
+          <button type="button" class="nav-search-clear" id="global-search-clear" aria-label="Clear search">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+          <button type="submit" class="sr-only">Search</button>
+        </form>
+        <section class="search-suggestions" id="search-suggestions" aria-live="polite" aria-label="Search suggestions"></section>
+      </div>
+
+      <div class="nav-links">
+        <a href="/index.html" class="nav-link">Home</a>
+        <a href="/products.html" class="nav-link">Products</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="/wishlist.html" class="nav-icon-btn" aria-label="Wishlist">
+          <i class="fa-solid fa-heart" aria-hidden="true"></i>
+          <span class="nav-badge empty" id="wishlist-count">0</span>
+        </a>
+        <a href="/cart.html" class="nav-icon-btn" aria-label="Shopping Cart">
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <span class="nav-badge empty" id="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content not-found-section">
+    <div class="container">
+      <section class="state-card" aria-labelledby="not-found-title">
+        <div class="state-icon">
+          <i class="fa-solid fa-compass" aria-hidden="true"></i>
+        </div>
+        <p class="not-found-code" aria-hidden="true">404</p>
+        <h1 id="not-found-title">Page Not Found</h1>
+        <p>
+          Sorry, the page you are looking for does not exist or may have been moved. Use the links below to continue
+          browsing our 10-minute demo storefront.
+        </p>
+        <div class="not-found-actions">
+          <a href="/index.html" class="btn-primary">
+            <i class="fa-solid fa-house" aria-hidden="true"></i> Home
+          </a>
+          <a href="/products.html" class="btn-secondary">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Browse Products
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>Zepto Clone</h2>
+          <p>Independent educational quick-commerce storefront using DummyJSON demo catalog data.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/products.html">All Products</a></li>
+            <li><a href="/wishlist.html">My Wishlist</a></li>
+            <li><a href="/cart.html">My Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul>
+            <li><a href="/category.html?cat=groceries">Groceries</a></li>
+            <li><a href="/category.html?cat=smartphones">Smartphones</a></li>
+            <li><a href="/category.html?cat=beauty">Beauty</a></li>
+            <li><a href="/category.html?cat=kitchen-accessories">Kitchen Accessories</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Zepto Clone · Educational Demo Project (Not affiliated with Zepto)</span>
+        <button type="button" class="footer-pref-btn" id="analytics-preferences-btn">Analytics Preferences</button>
+        <span>Built by Manthri Sai Kiran</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="/js/common.js"></script>
+  <script defer src="/js/analytics.js"></script>
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/cart.js"></script>
+  <script defer src="/js/wishlist.js"></script>
+  <script defer src="/js/location.js"></script>
+</body>
+</html>

@@ -948,6 +948,25 @@ a {
   max-width: 440px;
 }
 
+.not-found-section {
+  padding: 3rem 0;
+}
+
+.not-found-code {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--purple-700);
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
 /* ==========================================
    TOAST NOTIFICATIONS
 ========================================== */
