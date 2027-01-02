@@ -75,6 +75,7 @@
     backdrop = document.createElement("div");
     backdrop.id = "location-modal";
     backdrop.className = "modal-backdrop";
+    backdrop.setAttribute("data-clarity-mask", "true");
     backdrop.setAttribute("role", "dialog");
     backdrop.setAttribute("aria-modal", "true");
     backdrop.setAttribute("aria-labelledby", "loc-modal-title");

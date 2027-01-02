@@ -245,13 +245,15 @@
     }
 
     const debouncedSearch = debounce(() => {
-      const url = new URL(window.location.href);
-      if (state.query) {
-        url.searchParams.set("q", state.query);
-      } else {
-        url.searchParams.delete("q");
+      if (!Zepto.analytics || !Zepto.analytics.isClarityActive()) {
+        const url = new URL(window.location.href);
+        if (state.query) {
+          url.searchParams.set("q", state.query);
+        } else {
+          url.searchParams.delete("q");
+        }
+        window.history.replaceState({}, "", url);
       }
-      window.history.replaceState({}, "", url);
       syncSearchRobotsMeta();
       loadProducts(true);
     }, 320);
