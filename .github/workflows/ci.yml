@@ -13,12 +13,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: "24"
 
       - name: Validate JavaScript syntax
         run: |
@@ -75,14 +75,49 @@ jobs:
               }
             });
 
-            const appPages = ["index.html", "products.html", "category.html", "cart.html", "wishlist.html", "checkout.html", "404.html"];
+            const appPages = [
+              "index.html",
+              "products.html",
+              "category.html",
+              "cart.html",
+              "wishlist.html",
+              "checkout.html",
+              "404.html"
+            ];
+            const ASSET_EXT_RE = /\.(?:html|css|js|png|webp|jpg|jpeg|svg|ico|xml|txt)$/i;
             const errors = [];
 
-            function checkPath(ref, srcFile) {
+            function checkPath(rawRef, srcFile, baseDirOverride) {
+              const ref = String(rawRef || "").trim();
               const clean = ref.split("?")[0].split("#")[0];
-              if (!clean || clean.startsWith("http") || clean.startsWith("data:") || clean.startsWith("mailto:")) return;
-              const rel = clean.replace(/^\.?\//, "");
-              const parts = rel.split("/").filter(Boolean);
+              if (
+                !clean ||
+                clean === "/" ||
+                clean.startsWith("http://") ||
+                clean.startsWith("https://") ||
+                clean.startsWith("//") ||
+                clean.startsWith("data:") ||
+                clean.startsWith("mailto:") ||
+                clean.startsWith("tel:") ||
+                clean.includes("${")
+              ) {
+                return;
+              }
+              if (!clean.startsWith("./") && !clean.startsWith("../") && !clean.startsWith("/") && !ASSET_EXT_RE.test(clean)) {
+                return;
+              }
+
+              const baseDir = clean.startsWith("/")
+                ? root
+                : (baseDirOverride || path.dirname(path.join(root, srcFile)));
+              const resolved = path.resolve(baseDir, clean.startsWith("/") ? clean.slice(1) : clean);
+              const relFromRoot = path.relative(root, resolved);
+              if (relFromRoot.startsWith("..") || path.isAbsolute(relFromRoot)) {
+                errors.push(`${srcFile}: path escapes repository root -> ${ref}`);
+                return;
+              }
+
+              const parts = relFromRoot.split(path.sep).filter(Boolean);
               let cur = root;
               for (const part of parts) {
                 if (!fs.existsSync(cur) || !fs.readdirSync(cur).includes(part)) {
@@ -108,23 +143,42 @@ jobs:
                 if ((html.match(/<h1\b/g) || []).length !== 1) errors.push(`${file}: expected exactly one <h1>`);
 
                 for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-                  checkPath(m[1], file);
+                  checkPath(m[1], file, root);
                 }
               }
 
-              for (const dir of ["css", "js"]) {
-                for (const f of fs.readdirSync(dir)) {
-                  const content = fs.readFileSync(path.join(dir, f), "utf8");
-                  for (const m of content.matchAll(/(?:\.\/|\/)[a-zA-Z0-9_\/.-]+\.(?:html|png|webp|css|js)/g)) {
-                    if (!m[0].includes("dummyjson.com") && !m[0].includes("clarity.ms") && !m[0].includes("googletagmanager.com")) {
-                      checkPath(m[0], `${dir}/${f}`);
-                    }
+              for (const file of fs.readdirSync("css").filter(f => f.endsWith(".css"))) {
+                const srcFile = path.join("css", file);
+                const content = fs.readFileSync(srcFile, "utf8");
+                for (const m of content.matchAll(/url\(\s*["\x27]?([^"\x27)]+)["\x27]?\s*\)/g)) {
+                  checkPath(m[1], srcFile);
+                }
+              }
+
+              for (const file of fs.readdirSync("js").filter(f => f.endsWith(".js"))) {
+                const srcFile = path.join("js", file);
+                const content = fs.readFileSync(srcFile, "utf8");
+                for (const m of content.matchAll(/(["\x27`])((?:\.\/|\.\.\/|\/)[^"\x27`\n]+)\1/g)) {
+                  const candidate = m[2].split("?")[0].split("#")[0];
+                  if (ASSET_EXT_RE.test(candidate)) {
+                    // JS navigation URLs (./products.html, ./checkout.html, etc.) resolve relative to HTML document root
+                    checkPath(m[2], srcFile, root);
                   }
                 }
               }
 
               for (const required of ["robots.txt", "sitemap.xml", "google0d7ed6d6eed774c5.html"]) {
                 if (!fs.existsSync(required)) errors.push(`Missing required root file: ${required}`);
+              }
+
+              const robots = fs.readFileSync("robots.txt", "utf8");
+              if (!robots.includes("Sitemap: https://zepto-clone-saikiran.vercel.app/sitemap.xml")) {
+                errors.push("robots.txt missing sitemap declaration");
+              }
+
+              const sitemap = fs.readFileSync("sitemap.xml", "utf8");
+              if (!sitemap.includes("<urlset") || sitemap.includes("checkout.html") || sitemap.includes("cart.html")) {
+                errors.push("sitemap.xml invalid or contains non-indexable pages");
               }
 
               if (errors.length) {
@@ -180,15 +234,33 @@ jobs:
               assert.strictEqual(clarityReqs.length, 0, "No Clarity before consent");
 
               await page.goto("http://127.0.0.1:5505/index.html", { waitUntil: "networkidle" });
+              await page.click("#consent-reject-btn");
+              await page.waitForTimeout(150);
+              assert.strictEqual(gtagReqs.length, 0, "No GA4 after rejection");
+              assert.strictEqual(clarityReqs.length, 0, "No Clarity after rejection");
+
+              await page.click("#analytics-preferences-btn");
               await page.click("#consent-accept-btn");
               await page.waitForTimeout(200);
               assert.strictEqual(gtagReqs.length, 1);
               assert.strictEqual(clarityReqs.length, 1);
 
-              // Checkout must never load Clarity
+              // Checkout must never load Clarity and must be masked
               const beforeCheckout = clarityReqs.length;
               await page.goto("http://127.0.0.1:5505/checkout.html", { waitUntil: "networkidle" });
               assert.strictEqual(clarityReqs.length, beforeCheckout, "Clarity loaded on checkout!");
+              assert.strictEqual(await page.locator("#checkout-page-root").getAttribute("data-clarity-mask"), "true");
+
+              // Consent withdrawal stops further Clarity requests
+              await page.goto("http://127.0.0.1:5505/index.html", { waitUntil: "networkidle" });
+              const beforeWithdraw = clarityReqs.length;
+              await page.click("#analytics-preferences-btn");
+              await page.uncheck("#consent-clarity-toggle");
+              await Promise.all([
+                page.waitForNavigation({ waitUntil: "networkidle" }),
+                page.click("#consent-save-btn")
+              ]);
+              assert.strictEqual(clarityReqs.length, beforeWithdraw, "Clarity loaded after withdrawal!");
 
               // Mobile viewport overflow check
               await page.setViewportSize({ width: 375, height: 812 });
