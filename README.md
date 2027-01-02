@@ -1,172 +1,75 @@
-# Zepto Clone — Responsive Quick-Commerce Frontend Project
+# Zepto Clone
 
-A responsive quick-commerce e-commerce website project built by **Manthri Sai Kiran** using pure **HTML5, CSS3, and Vanilla JavaScript (ES6+)**, powered by the DummyJSON API and deployed on Vercel.
+[![Static Site & Browser CI](https://github.com/Manthrisaikiran/ZeptoClone/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Manthrisaikiran/ZeptoClone/actions/workflows/ci.yml)
 
-- **Live Website:** [Explore the Live Zepto Clone Storefront](https://zepto-clone-saikiran.vercel.app/)
-- **GitHub Repository:** [Manthrisaikiran/ZeptoClone](https://github.com/Manthrisaikiran/ZeptoClone)
-- **Developer:** Manthri Sai Kiran
+A responsive shopping demo built by [Manthri Sai Kiran](https://github.com/Manthrisaikiran) with HTML, CSS and vanilla JavaScript. Browse a live mock catalog, compare prices, save products and try a simulated checkout. The storefront runs entirely in the browser.
 
-> **Educational Disclaimer:** This is an independent educational and portfolio frontend project. It is **not** affiliated with, endorsed by, or connected to Zepto (Kiranakart Technologies Pvt. Ltd.) in any way. All product data is fetched from the public DummyJSON mock API, and all checkout/order flows are simulated.
+**[Open the live demo](https://zepto-clone-saikiran.vercel.app/)** · [Browse groceries](https://zepto-clone-saikiran.vercel.app/category.html?cat=groceries) · [Run locally](#run-locally) · [Architecture](#architecture)
 
----
+![Desktop storefront with a promotional carousel, search bar and shopping categories](docs/screenshots/storefront.jpg)
 
-## Overview
+## Try the shopping flow
 
-This storefront delivers a complete multi-page quick-commerce shopping experience without any frameworks, build steps, or backend servers. Shoppers can browse dynamic product categories, search with debounced live suggestions, inspect multi-image product details, manage their wishlist and shopping cart with live INR bill calculations, choose or detect a delivery locality, and complete a simulated Cash-on-Delivery demo checkout.
+1. Open **Groceries**, select **In Stock Only** and set a maximum price. The category URL survives a refresh.
+2. Open a product, change its quantity and add it to both the cart and wishlist.
+3. Refresh the cart and check the item quantities, discounts and fees.
+4. Complete the demo checkout with fictional details. The cart clears while your wishlist and saved locality remain.
 
----
+| Filter the catalog | Inspect a product |
+| --- | --- |
+| [![Groceries with category tabs, sorting controls and an INR price slider](docs/screenshots/groceries.jpg)](docs/screenshots/groceries.jpg) | [![Apple details with stock, price, quantity and wishlist controls](docs/screenshots/apple-details.jpg)](docs/screenshots/apple-details.jpg) |
 
-## Features
+## Architecture
 
-- **Home Page (`index.html`)**:
-  - Sticky responsive navigation bar with brand logo, delivery locality picker, live search bar, wishlist badge, and cart badge
-  - Interactive promotional hero banner carousel
-  - Dynamic 24-category grid fetched from DummyJSON
-  - Curated **Popular Products** (top-rated) and **Top Discounted Deals** sections
-- **Product Listing (`products.html`)**:
-  - Paginated product catalog (`Load More`) with skeleton loaders and retry handling
-  - Debounced real-time search with `AbortController` and sequence guards to prevent stale results
-  - Category filter, price/discount/rating sorting, and In-Stock Only toggle
-- **Category Browsing (`category.html`)**:
-  - URL-driven category pages (`category.html?cat=<slug>`) supporting direct links and page refreshes
-  - Horizontal category switcher pills
-  - Sidebar filters: Sort By, dynamic Max Price range slider in INR (`₹`), In-Stock Only, and Reset Filters
-- **Product Details Modal**:
-  - Multi-image gallery with thumbnail switcher, brand, category, description, rating, stock indicator, quantity selector, Add to Cart, and Wishlist toggle
-- **Shopping Cart (`cart.html`)**:
-  - Add, increment, decrement (enforcing available stock), remove item, and Clear Cart with confirmation modal
-  - Accurate live Bill Details: Item Subtotal (MRP), Product Discount (never double-counted), Delivery Charges (Free on orders `>= ₹149`, otherwise `₹25`), Platform Fee (`₹5`), and Grand Total
-  - Persistent cart state in `localStorage`
-- **Wishlist (`wishlist.html`)**:
-  - Save/remove products across all pages with synced navbar counter
-  - Move items directly to Cart while respecting stock limits
-- **Delivery Location Selector (`js/location.js`)**:
-  - Triggered only on user click (never auto-prompts on page load)
-  - Supports browser Geolocation + HTTPS reverse geocoding, preset Indian localities, and manual locality + PIN code entry
-  - Graceful handling of permission denial and API errors
-- **Demo Checkout (`checkout.html`)**:
-  - Validated customer form (Name, 10-digit Indian mobile number, Address, 6-digit PIN code)
-  - Cash on Delivery (Demo) option — no real payment details collected or stored
-  - Generates unique demo order ID and estimated delivery time, then clears **only** `cartItems` while preserving `wishlistItems` and `userLocation`
+Vercel serves a separate HTML page for each view. Shared JavaScript handles the catalog, navigation and browser storage. The example below shows what happens when someone adds an item.
 
-- **SEO & Performance Ready**:
-  - Canonical URLs, page-specific `index`/`noindex` robots directives, Open Graph and Twitter Card metadata
-  - Valid [robots.txt](https://zepto-clone-saikiran.vercel.app/robots.txt) and [sitemap.xml](https://zepto-clone-saikiran.vercel.app/sitemap.xml)
-  - Schema.org JSON-LD (`WebSite`, `WebPage`, `Person`, `BreadcrumbList`)
-  - Optimized WebP hero banners, explicit image dimensions, non-blocking font loading, and deferred JavaScript
-
----
-
-## Technologies Used
-
-- **HTML5** (Semantic markup, SEO meta tags, Open Graph metadata, accessible ARIA attributes)
-- **CSS3** (CSS Custom Properties, Flexbox, CSS Grid, responsive media queries from `320px` to `1920px+`)
-- **Vanilla JavaScript (ES6+)** (`Fetch API`, `AbortController`, `URLSearchParams`, `localStorage`, `sessionStorage`, Geolocation API)
-- **Icons & Fonts**: Font Awesome 6.7.2 (CDN) and Google Fonts (`Poppins`)
-
----
-
-## Project Structure
-
-```text
-ZeptoClone/
-├── index.html
-├── products.html
-├── category.html
-├── cart.html
-├── wishlist.html
-├── checkout.html
-├── robots.txt
-├── sitemap.xml
-├── css/
-│   ├── common.css
-│   ├── style.css
-│   ├── products.css
-│   ├── category.css
-│   ├── cart.css
-│   ├── wishlist.css
-│   └── checkout.css
-├── js/
-│   ├── common.js
-│   ├── api.js
-│   ├── script.js
-│   ├── products.js
-│   ├── category.js
-│   ├── cart.js
-│   ├── wishlist.js
-│   ├── location.js
-│   └── checkout.js
-├── assets/
-│   ├── images/
-│   │   ├── hero-background-1.webp
-│   │   └── hero-background-2.webp
-│   └── icons/
-│       └── zepto-favicon.webp
-├── .gitignore
-└── README.md
+```mermaid
+flowchart TD
+    A[Open a category] --> B[Read category from URL]
+    B --> C[Fetch products from DummyJSON]
+    C --> D{Request successful?}
+    D -->|Yes| E[Render product cards]
+    D -->|No| F[Show retry option]
+    F -->|Retry| C
+    E --> G[Add item within stock limit]
+    G --> H[Save cart in localStorage]
+    H --> I[Update cart count and quantities]
 ```
 
----
+| Area | Implementation |
+| --- | --- |
+| Views | `index.html`, `products.html`, `category.html`, `wishlist.html`, `cart.html`, `checkout.html` and a custom `404.html` |
+| Layout | Shared styles in `css/common.css` plus page-specific styles for responsive grids, forms and dialogs |
+| Catalog | `js/api.js` fetches [DummyJSON products](https://dummyjson.com/docs/products). Debounced search cancels superseded requests so older responses cannot overwrite newer results. |
+| Shopping state | `js/common.js` and page scripts share cart, wishlist and locality data across pages in the same browser. Checkout clears only the cart. |
+| Location | `js/location.js` supports manual entry and optional browser geolocation with OpenStreetMap Nominatim reverse lookup. |
+| Analytics | `js/analytics.js` manages separate choices for Google Analytics 4 and Microsoft Clarity. Visitors can reopen **Analytics Preferences** in the footer. |
 
-## Local Installation & Running the Project
+### Pricing and demo boundaries
 
-No `npm install`, bundler, or backend server is required.
+Prices use a fixed demo conversion of **₹85 per US dollar**. The cart applies each product discount once and lists delivery and platform fees separately. Catalog availability and prices depend on the mock API.
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Manthrisaikiran/ZeptoClone.git
-   cd ZeptoClone
-   ```
+This independent educational project is unaffiliated with Zepto. Checkout simulates cash on delivery. It creates no real orders, payments or deliveries. There are no user accounts or server-side order histories. Use fictional checkout details.
 
-2. **Serve via any static HTTP server:**
-   - Using Python 3:
-     ```bash
-     python -m http.server 5500
-     ```
-   - Or using Node.js (`serve`):
-     ```bash
-     npx serve .
-     ```
-   - Or using the VS Code **Live Server** extension (`Right-click index.html -> Open with Live Server`).
+## Run locally
 
-3. Open `http://localhost:5500` in your browser.
+Install Git and Python 3. Run the following in PowerShell or a terminal with Python available as `python`.
 
----
+```sh
+git clone https://github.com/Manthrisaikiran/ZeptoClone.git
+cd ZeptoClone
+python -m http.server 5500 --bind 127.0.0.1
+```
 
-## API & Currency Conversion Information
+Open [http://127.0.0.1:5500/](http://127.0.0.1:5500/). Press **Ctrl+C** to stop the server. On Windows, try `py` in place of `python` if needed.
 
-- **Product Catalog API**: [DummyJSON Products API](https://dummyjson.com/docs/products) (`https://dummyjson.com/products`, `/products/categories`, `/products/category/:slug`, `/products/search?q=...`)
-- **Reverse Geocoding API**: [OpenStreetMap Nominatim](https://nominatim.openstreetmap.org/) (`https://nominatim.openstreetmap.org/reverse`) for user-initiated geolocation lookup
-- **Demo Currency Rule**: DummyJSON returns product prices in USD. This app applies a consistent demo conversion rate of **`1 USD = ₹85`** (`Math.round(usdPrice * 85)` for MRP, then applies `discountPercentage` once to compute selling price).
+No npm install, API key or build command is required to run the storefront. An internet connection is needed for the catalog and remote images.
 
----
+## Quality checks and deployment
 
-## Vercel Deployment Instructions
+- **Continuous integration** — [GitHub Actions](.github/workflows/ci.yml) checks JavaScript, CSS, HTML, internal paths, assets and SEO files, then runs Playwright smoke tests. [View workflow runs](https://github.com/Manthrisaikiran/ZeptoClone/actions).
+- **Search discovery** — [robots.txt](robots.txt) points to the [sitemap](sitemap.xml). The homepage, catalog and category landing page are listed. Cart, wishlist and checkout pages use `noindex`.
+- **Hosting** — Import the repository into Vercel, choose **Other**, keep the repository root as the project directory and leave build and install commands empty. The static files are served from the root.
+- **Testing a deployment** — Visit a missing path to check the custom 404 page. Test shopping with optional analytics disabled, then verify consent changes and checkout recording exclusion separately.
 
-This project is configured for zero-config static deployment on Vercel:
-
-1. Push the repository to GitHub.
-2. Log in to [Vercel](https://vercel.com) and click **Add New Project**.
-3. Import your GitHub repository.
-4. Use the following project settings:
-   - **Framework Preset:** `Other`
-   - **Root Directory:** `./`
-   - **Build Command:** *(leave empty)*
-   - **Output Directory:** `.` *(or leave empty)*
-   - **Install Command:** *(leave empty)*
-5. Click **Deploy**.
-
----
-
-## Project Limitations
-
-- Uses DummyJSON's mock catalog (includes non-grocery categories alongside groceries) and a fixed demo USD-to-INR conversion rate (`₹85`).
-- No backend database, user authentication, or persistent server-side order history.
-- Checkout is a frontend-only simulation; no real payments or deliveries occur.
-- Browser Geolocation reverse lookup depends on OpenStreetMap Nominatim rate limits and user permission.
-
----
-
-## Author
-
-**Manthri Sai Kiran**
+If you fork the project, replace the production domain, canonical URLs, analytics IDs and site verification files with your own settings before publishing.
